@@ -13,6 +13,9 @@ function validPack(o){
 try{const raw=localStorage.getItem(cvKey);if(raw)cv=validPack(JSON.parse(raw))}catch{}
 const activeCV=()=>cv.versions[cv.index]
 const rules=[
+ ['技术方案',/技术方案|解决方案设计|方案设计|方案落地/],['项目交付',/项目交付|商用交付|交付实施|方案交付|落地交付/],['FDE',/\bFDE\b|前线部署工程师|Forward Deployed/i],
+ ['OCR',/\bOCR\b|证件识别/i],['接口对接',/接口对接|对接接口|API 集成/],['语音识别',/语音识别|语音合成/],['模型微调',/模型微调|fine.tun(?:ing|e)|LoRA/i],
+ ['工具调用',/工具调用|function calling|tool use/i],['多轮对话',/多轮对话|多轮智能体/],['C# 桌面开发',/Windows 应用|WPF|WinForms/i],
  ['Android',/Android|安卓|AOSP|AAOS/i],['Java',/\bJava\b/i],['Kotlin',/Kotlin/i],['C++',/C\+\+/i],['C#',/C#/i],['Python',/Python/i],
  ['智能座舱',/座舱|车机|IVI|Cockpit/i],['仪表',/仪表|\bIPC\b/],['车控',/车控|车设/],['触屏交互',/多屏|手势|触屏/],['地图导航',/地图|路线规划|POI|定位服务/],['语音交互',/语音/],
  ['SystemUI',/SystemUI/i],['Launcher',/Launcher/i],['底层驱动',/底层驱动|安卓驱动|驱动开发/],['BSP',/\bBSP\b/i],['QNX',/QNX/i],['NDK',/NDK/i],['JNI',/JNI/i],['Linux',/Linux/i],['CANoe',/CANoe/i],
@@ -21,21 +24,23 @@ const rules=[
  ['软件测试',/软件测试|测试用例|用例设计/],['自动化测试',/自动化测试|测试自动化|测试脚本|Test Automation/i],['集成测试',/集成测试/],['性能测试',/性能测试|性能压测|压力测试/],['硬件测试',/硬件测试|硬件验证|信号质量/],['芯片验证',/芯片验证|UVM|Verilog|DFT/i],
  ['RAG',/\bRAG\b|检索增强/i],['大模型',/大模型|\bLLM\b/i],['智能体开发',/智能体|Agent 开发/i],['推理部署',/模型部署|量化|NPU|推理性能/i],['视觉算法',/视觉算法|计算机视觉|人脸识别算法|图像算法/],['人脸识别',/人脸识别|人脸检测/],['产品经理',/产品经理|Product owner/i],['医药',/医药|眼科/],['英语',/英语|英文/],['日语',/日语|日文/],['本科',/本科/]
 ]
-function fit(j){
+function fit(j,version=cv.index){
+ const cacheId=version+"-"+j.id
  if(!activeCV())return null
- if(fitMemo.has(j.id))return fitMemo.get(j.id)
+ if(fitMemo.has(cacheId))return fitMemo.get(cacheId)
  const jd=[j.title,j.skills,j.desc,j.en].join(' ').replace(/未明确[^。；]*/g,'')
- const lines=activeCV().text.split(/\n+/).filter(s=>s.trim().length>1)
- const hits=[],missing=[]
+ const lines=cv.versions[version].text.split(/\n+/).filter(s=>s.trim().length>1)
+ const hits=[],missing=[],basic=[]
  for(const [name,re] of rules){
   if(!re.test(jd))continue
   const evidence=lines.filter(x=>re.test(x)).sort((x,y)=>(y.length>28)-(x.length>28))[0]
   if(!evidence)missing.push(name)
+  else if(/(?:接触过|了解|初步学习|了解过)[^。；]{0,60}/.test(evidence)&&evidence.split(/[。；]/).some(part=>re.test(part)&&/接触过|了解|初步学习/.test(part)))basic.push({name,evidence})
   else hits.push({name,evidence})
  }
  const signal=hits.filter(x=>x.name!=='本科').length
- const f={hits,missing,signal,rank:signal?signal/(signal+missing.length+1):0}
- fitMemo.set(j.id,f)
+ const f={hits,missing,basic,signal,rank:signal?signal/(signal+missing.length+basic.length+1):0}
+ fitMemo.set(cacheId,f)
  return f
 }
 function marker(j){
@@ -51,9 +56,10 @@ function compare(j,full=false){
  let body='<div class="cvbox"><div class="row"><b>简历对照</b><button class="link" onclick="openCV()">'+(full?'切换版本':'查看简历与证据')+'</button></div><small>'+esc(activeCV().name)+'</small>'
  body+='<p>'+(words?'简历中提及　'+words:'暂未找到相同关键词')+'</p>'
  body+='<p>'+(gaps?'需核实或补充　'+gaps:'未识别出其他关键词，请核实原文。')+'</p>'
+ if(f.basic.length)body+='<p>仅提及了解或接触过　'+f.basic.map(x=>'<em>'+esc(x.name)+'</em>').join(' ')+'</p>'
  if(full){
   const groups=new Map()
-  for(const h of f.hits)groups.set(h.evidence,[...(groups.get(h.evidence)||[]),h.name])
+  for(const h of [...f.hits,...f.basic])groups.set(h.evidence,[...(groups.get(h.evidence)||[]),h.name])
   for(const [line,names] of groups)body+='<blockquote><b>'+esc(names.join(' / '))+'</b><br>'+esc(line)+'</blockquote>'
  }
  return body+'<small>只比对岗位摘要与简历用词。学历单列，年限、熟练度、必备条件和加分项需看原文。命中不代表胜任。</small></div>'
@@ -76,7 +82,7 @@ function openCV(){
  cvUrls.forEach(u=>URL.revokeObjectURL(u));cvUrls=[]
  let body='<p class="muted">简历仅保存在本机当前浏览器中，不会上传到 GitHub。请使用自己的设备，换设备需重新导入。</p>'
  if(record){
-  body+='<div class="cvversions">'+cv.versions.map((v,i)=>'<button onclick="selectCV('+i+')" class="'+(i===cv.index?'active':'')+'">'+esc(v.name)+'</button>').join('')+'</div>'
+  body+='<div class="cvversions">'+cv.versions.map((v,i)=>'<button onclick="selectCV('+i+')" class="'+(i===cv.index?'active':'')+'">'+esc(v.name)+(j&&mode!==1?'<br><small style="color:inherit">命中 '+fit(j,i).signal+' 项 · 需核实 '+(fit(j,i).missing.length+fit(j,i).basic.length)+' 项</small>':'')+'</button>').join('')+'</div>'
   if(j&&mode!==1)body+='<h3>'+esc(j.k+' · '+j.title)+'</h3><p>'+esc(j.skills+'　'+j.desc)+'</p>'+compare(j,true)
   if(record.pdf){
    const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(record.pdf),x=>x.charCodeAt(0))],{type:'application/pdf'}))
@@ -85,7 +91,7 @@ function openCV(){
   }
   body+='<h3>简历全文</h3><div class="cvtext">'+esc(record.text)+'</div>'
  }
- body+='<details '+(record?'':'open')+'><summary>'+(record?'更换简历（覆盖原版本）':'导入简历')+'</summary><p>选择私人简历包（JSON）或纯文本（TXT），也可从 PDF 复制文字粘贴。导入后，点开任一岗位查看对照。</p><input type="file" id="cvFile" accept=".json,.txt,application/json,text/plain" onchange="importCV(this)"><textarea id="cvPaste" rows="6" placeholder="粘贴简历正文，可省略个人联系方式"></textarea><button class="primary" onclick="pasteCV()">使用这份文字</button></details>'
+ body+='<details '+(record?'':'open')+'><summary>'+(record?'更新简历包或更换简历（覆盖原版本）':'导入简历')+'</summary><p>选择私人简历包（JSON）或纯文本（TXT），也可从 PDF 复制文字粘贴。导入后，点开任一岗位查看对照。</p><input type="file" id="cvFile" accept=".json,.txt,application/json,text/plain" onchange="importCV(this)"><textarea id="cvPaste" rows="6" placeholder="粘贴简历正文，可省略个人联系方式"></textarea><button class="primary" onclick="pasteCV()">使用这份文字</button></details>'
  if(record)body+='<button class="link" onclick="clearCV()">清除本机简历</button>'
  $('cvBody').innerHTML=body
  if(!dialog.open)dialog.showModal()
