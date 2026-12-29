@@ -1,0 +1,23 @@
+resume.js
+  s_17279444bd35cc::t_9e63b44dd37c71 1-107
+render.py
+  s_17279444bd35cc::t_19f8bf911c1e4e 39
+template.html
+  s_17279444bd35cc::t_b50ec9bf1d1545 7-17,22,41-42,54,64,71,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c64d1ca040df6b2a38ef7f2acdca27a7c1dece13",
+  "prompts": {},
+  "sessions": {
+    "s_17279444bd35cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c2aa-2ad2-77c1-8558-88d17215bad8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuhongwen <Hongwen_Yu.sgmwh@saic-gm.com>"
+    }
+  }
+}
