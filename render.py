@@ -39,6 +39,13 @@ payload=dict(**config,jobs=rows,day=state['run'],reports=state['reports'],last=s
 html=Path('template.html').read_text(encoding='utf8').replace('__CV_SCRIPT__',Path('resume.js').read_text(encoding='utf8')).replace('__DATA__',json.dumps(payload,ensure_ascii=False).replace('<',r'\u003c'))
 d=Path('dist')
 d.mkdir(exist_ok=True)
+(d/'cv').mkdir(exist_ok=True)
+vault=Path('cv/locked.bin').read_bytes()
+assert len(vault)>10000
+(d/'cv/locked.bin').write_bytes(vault)
+for old in ['cockpit.pdf','maps.pdf','ai-fde.pdf','profiles.json']:
+ (d/'cv'/old).unlink(missing_ok=True)
+assert not list(d.rglob('*.pdf'))
 (d/'index.html').write_text(html,encoding='utf8')
 (d/'version.json').write_text(json.dumps({'version':state['run']}),encoding='utf8')
 print(len(rows),'job groups')

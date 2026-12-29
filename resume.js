@@ -1,16 +1,6 @@
-// Match only the current browser's selected text. No network calls.
-const cvKey='wh-private-cv-1'
-let cv={versions:[],index:0}, cvUrls=[],fitMemo=new Map()
-function validPack(o){
- if(!o||!Array.isArray(o.versions)||!o.versions.length||o.versions.length>6)throw Error()
- const versions=o.versions.map(v=>{
-  if(typeof v.text!=='string'||!v.text.trim()||v.text.length>40000||typeof v.name!=='string')throw Error()
-  if(v.pdf&&(!/^JVBERi0[A-Za-z0-9+/=]+$/.test(v.pdf)||v.pdf.length>2600000))throw Error()
-  return {name:v.name.slice(0,85),text:v.text,pdf:v.pdf||''}
- })
- return {versions,index:Number.isInteger(o.index)&&versions[o.index]?o.index:0}
-}
-try{const raw=localStorage.getItem(cvKey);if(raw)cv=validPack(JSON.parse(raw))}catch{}
+let cv={versions:[],index:0},fitMemo=new Map(),cvUrls=[],unlockSeq=0,lockTimer
+const cvDialog=$('cvDialog')
+const cvNames=['智能座舱','地图导航','AI 应用 / FDE']
 const activeCV=()=>cv.versions[cv.index]
 const rules=[
  ['技术方案',/技术方案|解决方案设计|方案设计|方案落地/],['项目交付',/项目交付|商用交付|交付实施|方案交付|落地交付/],['FDE',/\bFDE\b|前线部署工程师|Forward Deployed/i],
@@ -50,7 +40,7 @@ function marker(j){
 function compare(j,full=false){
  if(!j)return ''
  const f=fit(j)
- if(!f)return '<div class="cvbox"><button class="link" onclick="openCV()">＋ 导入我的简历，与此岗位对照</button></div>'
+ if(!f)return '<div class="cvbox"><button class="link" onclick="openCV()">解锁我的简历，与此岗位对照</button></div>'
  const words=f.hits.map(x=>'<em class="pill">'+esc(x.name)+'</em>').join(' ')
  const gaps=f.missing.map(x=>'<em class="warn">'+esc(x)+'</em>').join(' ')
  let body='<div class="cvbox"><div class="row"><b>简历对照</b><button class="link" onclick="openCV()">'+(full?'切换版本':'查看简历与证据')+'</button></div><small>'+esc(activeCV().name)+'</small>'
@@ -64,50 +54,62 @@ function compare(j,full=false){
  }
  return body+'<small>只比对岗位摘要与简历用词。学历单列，年限、熟练度、必备条件和加分项需看原文。命中不代表胜任。</small></div>'
 }
-function saveCV(){
- fitMemo.clear()
+
+async function unlockCV(ev){
+ ev.preventDefault()
+ const seq=++unlockSeq
+ const field=$('passcode'),btn=$('unlockBtn'),msg=$('unlockError')
+ if(!window.crypto?.subtle){msg.textContent='请使用系统浏览器，通过 HTTPS 打开网站。';return}
+ const pw=new TextEncoder().encode(field.value)
+ field.value='';field.disabled=true;btn.disabled=true;btn.textContent='正在解锁…';msg.textContent=''
  try{
-  localStorage.removeItem(cvKey)
-  if(activeCV())localStorage.setItem(cvKey,JSON.stringify(cv))
- }catch{alert('浏览器空间不足，简历仅本次打开有效。')}
+  const key0=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveKey'])
+  pw.fill(0)
+  const res=await fetch('./cv/locked.bin',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!res.ok)throw Error()
+  const data=new Uint8Array(await res.arrayBuffer())
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:data.slice(0,16),iterations:600000},key0,{name:'AES-GCM',length:256},false,['decrypt'])
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28),additionalData:new TextEncoder().encode('wh-cv-v1')},key,data.slice(28))
+  if(seq!==unlockSeq||!cvDialog.open)return
+  const pack=JSON.parse(new TextDecoder().decode(bytes))
+  if(pack.versions.length!==3)throw Error()
+  cv={versions:pack.versions,index:0}
+  fitMemo.clear();render();openCV()
+  lockTimer=setTimeout(lockCV,10*60*1000)
+ }catch(err){
+  if(seq!==unlockSeq)return
+  msg.textContent=err.name==='OperationError'?'密码错误，请重新输入。':'加载失败，请检查网络后重新尝试。'
+  field.disabled=false;btn.disabled=false;btn.textContent='解锁三份简历';field.focus()
+ }
+}
+function clearUrls(){cvUrls.forEach(u=>URL.revokeObjectURL(u));cvUrls=[]}
+function lockCV(){
+ ++unlockSeq;clearTimeout(lockTimer);clearUrls()
+ cv={versions:[],index:0};fitMemo.clear()
+ $('cvBody').replaceChildren()
+ if(cvDialog.open)cvDialog.close()
  render()
 }
-function selectCV(i){cv.index=i;saveCV();openCV()}
-function clearCV(){
- if(!confirm('从这个浏览器移除全部简历和随附 PDF？投递记录会保留。'))return
- cv={versions:[],index:0};saveCV();openCV()
-}
+cvDialog.addEventListener('close',()=>{if(!cvDialog.open)lockCV()})
+window.addEventListener('pagehide',lockCV)
+function selectCV(i){if(!activeCV())return;cv.index=i;render();openCV()}
 function openCV(){
- const dialog=$('cvDialog'),record=activeCV(),j=results.find(x=>x.id===cur)
- cvUrls.forEach(u=>URL.revokeObjectURL(u));cvUrls=[]
- let body='<p class="muted">简历仅保存在本机当前浏览器中，不会上传到 GitHub。请使用自己的设备，换设备需重新导入。</p>'
- if(record){
-  body+='<div class="cvversions">'+cv.versions.map((v,i)=>'<button onclick="selectCV('+i+')" class="'+(i===cv.index?'active':'')+'">'+esc(v.name)+(j&&mode!==1?'<br><small style="color:inherit">命中 '+fit(j,i).signal+' 项 · 需核实 '+(fit(j,i).missing.length+fit(j,i).basic.length)+' 项</small>':'')+'</button>').join('')+'</div>'
-  if(j&&mode!==1)body+='<h3>'+esc(j.k+' · '+j.title)+'</h3><p>'+esc(j.skills+'　'+j.desc)+'</p>'+compare(j,true)
-  if(record.pdf){
-   const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(record.pdf),x=>x.charCodeAt(0))],{type:'application/pdf'}))
-   cvUrls.push(url)
-   body+='<div class="channels"><a class="primary" target="_blank" rel="noopener" href="'+url+'">查看投递版 PDF ↗</a><a download="'+esc(record.name.replace(/[\\/:*?"<>|]/g,'_'))+'.pdf" href="'+url+'">保存 PDF</a></div>'
-  }
-  body+='<h3>简历全文</h3><div class="cvtext">'+esc(record.text)+'</div>'
+ const body=$('cvBody'),record=activeCV()
+ clearUrls()
+ if(!record){
+  body.innerHTML='<form id="unlock"><h2>简历访问验证</h2><p>输入密码后可查看三份简历、保存 PDF 并对照岗位要求。关闭窗口或 10 分钟后自动锁定。</p><label for="passcode">访问密码</label><input id="passcode" type="password" autocomplete="off" placeholder="请输入密码" required><div role="alert" id="unlockError"></div><button class="primary" id="unlockBtn">解锁三份简历</button></form>'
+  $('unlock').addEventListener('submit',unlockCV)
+ }else{
+  const j=mode===1?null:results.find(x=>x.id===cur)
+  const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(record.pdf),c=>c.charCodeAt(0))],{type:'application/pdf'}))
+  cvUrls.push(url)
+  let html='<div class="cvversions">'+cvNames.map((name,i)=>'<button class="'+(i===cv.index?'active':'')+'" onclick="selectCV('+i+')">'+name+(j?'<small style="display:block;color:inherit">命中 '+fit(j,i).signal+' 项</small>':'')+'</button>').join('')+'</div>'
+  html+='<h3>'+esc(record.name)+'</h3><div class="channels"><a class="primary" target="_blank" rel="noopener" href="'+url+'">查看 PDF ↗</a><a download="'+['智能座舱Android','车载地图与导航','AI应用开发与解决方案FDE'][cv.index]+'.pdf" href="'+url+'">保存 PDF</a></div>'
+  html+='<div class="cvpaper"><img alt="简历预览，点击放大或还原" onclick="this.classList.toggle(&quot;zoom&quot;)" src="data:image/png;base64,'+record.preview+'"></div><small>点按简历可放大或还原，放大后可左右滑动。</small>'
+  html+='<details><summary>阅读文字版</summary><div class="cvtext">'+esc(record.text)+'</div></details>'
+  if(j)html+='<h3>'+esc(j.k+' · '+j.title)+'</h3><p>'+esc(j.skills+'　'+j.desc)+'</p>'+compare(j,true)
+  body.innerHTML=html
  }
- body+='<details '+(record?'':'open')+'><summary>'+(record?'更新简历包或更换简历（覆盖原版本）':'导入简历')+'</summary><p>选择私人简历包（JSON）或纯文本（TXT），也可从 PDF 复制文字粘贴。导入后，点开任一岗位查看对照。</p><input type="file" id="cvFile" accept=".json,.txt,application/json,text/plain" onchange="importCV(this)"><textarea id="cvPaste" rows="6" placeholder="粘贴简历正文，可省略个人联系方式"></textarea><button class="primary" onclick="pasteCV()">使用这份文字</button></details>'
- if(record)body+='<button class="link" onclick="clearCV()">清除本机简历</button>'
- $('cvBody').innerHTML=body
- if(!dialog.open)dialog.showModal()
- dialog.scrollTop=0
+ if(!cvDialog.open)cvDialog.showModal()
+ cvDialog.scrollTop=0
 }
-function applyCV(o){
- try{const next=validPack(o);if(activeCV()&&!confirm('用新简历替换本机原有版本？'))return;cv=next;saveCV();openCV()}catch{alert('无法读取简历，请选择配套 JSON 文件或粘贴文字。')}
-}
-function pasteCV(){applyCV({versions:[{name:'我的简历',text:$('cvPaste').value.trim()}]})}
-async function importCV(input){
- const file=input.files[0];if(!file)return
- if(file.size>3700000){alert('文件过大，请改为粘贴文字。');return}
- try{
-  const t=(await file.text()).replace(/^\uFEFF/,'')
-  if(/\.txt$/i.test(file.name))applyCV({versions:[{name:'我的简历',text:t}]})
-  else applyCV(JSON.parse(t))
- }catch{alert('请导入 JSON 简历包或 TXT 文件。')}
-}
-$('cvDialog').addEventListener('close',()=>{$('cvBody').replaceChildren();cvUrls.forEach(x=>URL.revokeObjectURL(x));cvUrls=[]})

@@ -12,9 +12,11 @@
 #cvBody input{max-width:100%;font-size:13px}#cvBody summary{padding:13px 0;color:#007367}#cvBody textarea{margin:10px 0}.cvbox{border:1px solid #cde6e1;border-radius:11px;background:#f3faf8;padding:10px 13px;margin:12px 0}.cvbox .row{justify-content:space-between}.cvbox p,.cvbox .link{font-size:13px;padding:3px 0;line-height:1.8}.cvbox .link{color:#086b61}.cvbox small{display:block;font-size:12px;line-height:1.7}.cvbox blockquote{background:white;margin:7px 0;padding:10px;border-left:3px solid #159081;line-height:1.7;font-size:13px}.cvchip{background:#e8efff;color:#3256a4}body:has(#cvDialog[open]){overflow:hidden}
 #cvBtn{color:#006e65;font-weight:bold;background:#e7f5f1}#cvDialog button{white-space:normal}
 @media(max-width:820px){header{gap:2px;justify-content:space-between}header strong{font-size:14px;letter-spacing:0}header button{padding:8px 4px;font-size:13px}header strong i{margin-right:4px;padding:4px 6px}#cvBody{padding:6px 13px 18px}.cvtext{padding:10px}.cvbox .row{gap:5px}}@media(max-width:365px){header strong i{display:none}header button{font-size:12px}header strong{font-size:13px}}
+#cvDialog:has(#unlock){width:min(420px,94vw)}#unlock{padding:10px 5px 5px}#unlock label{display:block;margin:15px 0 6px;font-weight:bold}#unlock input{font-size:16px;width:100%}#unlock button{width:100%;padding:12px}#unlock h2{margin:0;font-size:21px}#unlockError{color:#9d341c;min-height:24px;margin:5px 0;font-size:13px}.cvversions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cvversions button{padding:10px;line-height:1.6;min-width:0}.cvversions small{font-size:11px}.cvpaper{overflow:auto;background:#e7eef1;padding:4px;border-radius:6px}.cvpaper img{display:block;max-width:100%;cursor:zoom-in}.cvpaper img.zoom{max-width:none;width:880px;cursor:zoom-out}#cvBody .channels a{font-size:14px;padding:11px 15px}#cvBody .channels{margin:12px 0!important}.cvbox .link{padding:6px}#cvBody h3{font-size:16px}
+@media(max-width:600px){.cvversions button{padding:8px 4px;text-align:center;font-size:12px}.cvversions{gap:4px}.cvversions small{display:none}#cvBody .channels a{padding:9px 12px}#cvBody .channels{gap:7px}header strong i{display:none}}
 </style>
 <nav><header><strong><i>江</i>江城职选</strong><button onclick="go(0)">找岗位</button><button onclick="go(1)">企业库</button><button onclick="go(2)">我的投递</button><button id="cvBtn" onclick="openCV()">我的简历</button><small id="stamp"></small></header></nav>
-<dialog id="cvDialog" aria-label="我的简历"><div class="cvhead"><b>我的简历 · 仅本机</b><button onclick="$('cvDialog').close()">关闭 ×</button></div><div id="cvBody"></div></dialog><main><div id="fresh" class="notice" hidden><b>新一批岗位数据已发布</b> <button class="primary" onclick="location.replace(location.pathname+'?v='+Date.now())">刷新列表</button></div><section class="hero">
+<dialog id="cvDialog" aria-label="简历"><div class="cvhead"><b>我的简历</b><button onclick="$('cvDialog').close()">关闭 ×</button></div><div id="cvBody"></div></dialog><main><div id="fresh" class="notice" hidden><b>新一批岗位数据已发布</b> <button class="primary" onclick="location.replace(location.pathname+'?v='+Date.now())">刷新列表</button></div><section class="hero">
 <svg viewBox="0 0 620 154" fill="none" aria-hidden="true"><circle cx="446" cy="78" r="60" fill="#efcc8f"/><path fill="#568e99" opacity=".62" d="M54 133V91h26V80h14v42h29V54h11V41h9v13h12v67h13V85h23v32h21V63h26v64h35V74h14V62h17v65H54M496 130V86h25V52h16V40h12v89h7V70h25v59h9V32h23v101Z"/>
 <g fill="#143f50"><path d="M390 136V118h9V99h7V78h6V58h6V41h7V28h6v13h7v17h6v20h6v21h7v19h9v18Z"/><path id="roof" d="M376 99q15 7 52-16 37 23 52 16l-13 10h-78Z"/><use href="#roof" transform="translate(43 -10) scale(.9)"/><use href="#roof" transform="translate(86 -20) scale(.8)"/><use href="#roof" transform="translate(129 -30) scale(.7)"/><path d="M426 33l2-23 2 23Z"/></g>
 <g stroke="#98d7ce" stroke-width="2"><path d="M10 119H620M45 126H620M100 119l30-19h156l31 19m-191-18 25 18 25-18 25 18 25-18 25 18 25-18 20 18M345 119l30-19h156l31 19m-191-18 25 18 25-18 25 18 25-18 25 18 25-18 20 18"/><path stroke-width="9" d="M85 126v18m243-18v18m246-18v18"/><path opacity=".5" d="M0 144h249m32 0h275m14 0h50M112 151h265m40 0h150"/></g></svg>
@@ -78,6 +80,12 @@ async function restore(el){try{let obj=JSON.parse(await el.files[0].text());if(!
 for(let id of ids)$(id).oninput=()=>{if(id==='q')exact='';render()}
 __CV_SCRIPT__
 go(0)
+function showSharedCV(){
+ if(location.hash==='#resume'){openCV()}
+}
+showSharedCV()
+window.addEventListener('hashchange',showSharedCV)
+$('cvDialog').addEventListener('close',()=>{if(location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search)})
 let checked=0
 async function checkUpdate(){
  if(document.hidden||Date.now()-checked<45000||!location.protocol.startsWith('http'))return
