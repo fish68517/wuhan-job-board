@@ -20,7 +20,7 @@ def view(state):
   elif age>=7 and not r['reason']:x['reason']='超过 7 天未重新确认，请核实在招状态。'
   x['status']='已归档' if r.get('closed') else '待核实' if x['reason'] else '平台在列' if x['source']!='企业官网' else '官网在列'
   rows.append(x)
- rows.sort(key=lambda j:(j['status']=='已归档',j['tag']=='相关机会',j['status']=='待核实',j['tag']=='测试',bool(j.get('agency'))))
+ rows.sort(key=lambda j:(j['status']=='已归档',j['tag']=='相关机会',j['status']=='待核实',j['tag']=='测试',bool(j.get('agency')),j['id']!='REQ2026069588'))
  return rows
 def grouped(rows):
  data=[];groups={}
