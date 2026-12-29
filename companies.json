@@ -1,0 +1,251 @@
+{
+ "co": {
+  "法雷奥": {
+   "key": "法雷奥",
+   "name": "法雷奥武汉技术中心",
+   "kind": "外资",
+   "focus": "汽车软件、电子开发、AI。集团多主体招聘，逐岗确认签约公司。",
+   "proof": "https://sw.wuhan.gov.cn/xwdt/gzdt/202307/t20230731_2239604.shtml",
+   "site": "https://valeo.wd3.myworkdayjobs.com/en-US/valeo_jobs?q=Wuhan"
+  },
+  "博格华纳": {
+   "key": "博格华纳",
+   "name": "博格华纳汽车零部件（武汉）有限公司",
+   "kind": "外资",
+   "focus": "电驱系统、控制器软件、系统测试。武汉招聘页曾列 HR 邮箱。",
+   "proof": "https://www.wuhan.gov.cn/whyw/gqdt/202610/t20261027_2868520.shtml",
+   "site": "https://borgwarner.wd5.myworkdayjobs.com/en-US/BorgWarner_Careers?q=Wuhan"
+  },
+  "东风本田": {
+   "key": "东风本田",
+   "name": "东风本田汽车有限公司",
+   "kind": "合资",
+   "focus": "东风与本田合资，关注智能座舱和整车软件。",
+   "proof": "https://mkt.51job.com/app/51job_phone/activity/mq/html/0619/bt.html",
+   "site": ""
+  },
+  "电装光庭": {
+   "key": "电装光庭",
+   "name": "电装光庭汽车电子（武汉）有限公司",
+   "kind": "合资",
+   "focus": "电装与武汉光庭合资，车载仪表、智能座舱。",
+   "proof": "https://www.denso.com/cn/zh/about-us/company-information/dnkt/",
+   "site": ""
+  },
+  "亿咖通": {
+   "key": "亿咖通",
+   "name": "亿咖通（湖北）技术有限公司",
+   "kind": "外资研发中心",
+   "focus": "智能座舱、车载平台。武汉市外资研发中心认定，未核验最终控制权。",
+   "proof": "https://www.wuhan.gov.cn/ztzl/25zt/ltwhfjzx/gzcg/202511/t20251119_2680252.shtml",
+   "site": "https://careers.ecarxgroup.com/professional/position/list?location=CT_154"
+  },
+  "新思科技": {
+   "key": "新思科技",
+   "name": "新思科技（武汉）有限公司",
+   "kind": "外资研发中心",
+   "focus": "EDA、芯片设计与自动化，关注研发工具。",
+   "proof": "https://www.wuhan.gov.cn/ztzl/25zt/ltwhfjzx/gzcg/202511/t20251119_2680252.shtml",
+   "site": "https://careers.synopsys.com/China"
+  },
+  "神龙科技": {
+   "key": "神龙科技",
+   "name": "神龙汽车科技（武汉）有限公司",
+   "kind": "合资",
+   "focus": "东风、斯泰兰蒂斯等联合投资，关注智能汽车与产品规划。",
+   "proof": "https://www.wuhan.gov.cn/sy/whyw/202608/t20260819_2835758.shtml",
+   "site": ""
+  },
+  "康明斯": {
+   "key": "康明斯",
+   "name": "康明斯东亚研发中心",
+   "kind": "合资",
+   "focus": "东风与康明斯合资，动力系统与控制软件。",
+   "proof": "https://www.wuhan.gov.cn/whyw/gqdt/202210/t20221020_2062844.shtml",
+   "site": "https://jobs.cummins.com/"
+  },
+  "安波福": {
+   "key": "安波福",
+   "name": "安波福武汉基地",
+   "kind": "外资",
+   "focus": "汽车电子、连接器和工程开发，集团在汉有多个项目。",
+   "proof": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202403/t20240322_2376366.html",
+   "site": "https://aptiv.wd5.myworkdayjobs.com/Aptiv_Careers?q=Wuhan"
+  },
+  "法雷奥市光": {
+   "key": "法雷奥市光",
+   "name": "法雷奥市光（中国）车灯有限公司",
+   "kind": "外资研发中心",
+   "focus": "智能照明与车灯电子。与集团软件岗位分列。",
+   "proof": "https://www.wuhan.gov.cn/ztzl/25zt/ltwhfjzx/gzcg/202511/t20251119_2680252.shtml",
+   "site": "https://valeo.wd3.myworkdayjobs.com/en-US/valeo_jobs?q=Wuhan"
+  },
+  "西门子能源": {
+   "key": "西门子能源",
+   "name": "西门子能源变压器（武汉）有限公司",
+   "kind": "外资研发中心",
+   "focus": "电力设备与工业数字化。",
+   "proof": "https://www.wuhan.gov.cn/ztzl/25zt/ltwhfjzx/gzcg/202511/t20251119_2680252.shtml",
+   "site": "https://jobs.siemens-energy.com/"
+  },
+  "霍尼韦尔": {
+   "key": "霍尼韦尔",
+   "name": "霍盛工业科技有限公司",
+   "kind": "外资",
+   "focus": "霍尼韦尔在武汉的创新中心，关注工业软件与数字化产品。",
+   "proof": "https://www.wuhan.gov.cn/sy/whyw/202403/t20240327_2379942.shtml",
+   "site": "https://careers.honeywell.com/"
+  },
+  "佛吉亚通达": {
+   "key": "佛吉亚通达",
+   "name": "武汉佛吉亚通达排气系统有限公司",
+   "kind": "合资",
+   "focus": "武汉经开区披露的历史合资企业，现有主体及用工需复核。",
+   "proof": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202207/t20220704_1998796.html",
+   "site": "https://careers.forvia.com/"
+  },
+  "伟巴斯特": {
+   "key": "伟巴斯特",
+   "name": "伟巴斯特武汉工厂",
+   "kind": "外资",
+   "focus": "德国企业在汉生产基地，关注汽车系统与电子工程。",
+   "proof": "https://sw.wuhan.gov.cn/xwdt/gzdt/202107/t20210716_1741129.shtml",
+   "site": "https://jobs.webasto.com/"
+  },
+  "爱瑟福": {
+   "key": "爱瑟福",
+   "name": "爱瑟福信息科技（上海）有限公司",
+   "kind": "外资",
+   "focus": "美国 Excelfore 子公司，武汉岗位关注车载网络、OTA 与测试。",
+   "proof": "https://pitchhub.36kr.com/project/2320746970040585",
+   "site": "https://excelfore.com/careers"
+  },
+  "莫仕光联": {
+   "key": "莫仕光联",
+   "name": "上海光联通讯技术有限公司武汉分公司",
+   "kind": "外资",
+   "focus": "莫仕旗下光通信企业，关注测试软件和自动化。",
+   "proof": "https://www.zhaopin.com/companydetail/CZ185304810.htm",
+   "site": ""
+  },
+  "赛科": {
+   "key": "赛科",
+   "name": "赛科工业科技开发（武汉）有限公司",
+   "kind": "外资",
+   "focus": "法国 SEGULA 工程服务，注意区分自研、外包与驻场。",
+   "proof": "https://china.segulatechnologies.com/zh/",
+   "site": "https://careers.segulatechnologies.com/"
+  },
+  "外企德科": {
+   "key": "外企德科",
+   "name": "外企德科数字技术有限公司",
+   "kind": "合资",
+   "focus": "FESCO 与德科投资合资。主要提供外包服务，客户公司和签约公司可能不同。",
+   "proof": "https://www.fescoadecco.com/index.php/staff/club/article/24257.html",
+   "site": ""
+  },
+  "长飞光纤": {
+   "key": "长飞光纤",
+   "name": "长飞光纤光缆股份有限公司",
+   "kind": "合资",
+   "focus": "在汉光纤光缆企业。历史营业执照列中外合资，注意第三方服务商招聘。",
+   "proof": "https://images.mofcom.gov.cn/trb/202204/20220421153711552.pdf#page=4",
+   "site": ""
+  },
+  "伟世通": {
+   "key": "伟世通",
+   "name": "伟世通亚太武汉技术中心",
+   "kind": "外资",
+   "focus": "智能座舱、汽车显示、域控制器和软件验证。",
+   "proof": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202209/t20220922_2045723.html",
+   "site": ""
+  },
+  "博世华域": {
+   "key": "博世华域",
+   "name": "博世华域转向系统（武汉）有限公司",
+   "kind": "合资",
+   "focus": "博世和上汽合资体系，武汉有研发软件中心与智驾试验中心。",
+   "proof": "https://www.wuhan.gov.cn/sy/whyw/202402/t20240225_2362846.shtml",
+   "site": ""
+  },
+  "东风有限": {
+   "key": "东风有限",
+   "name": "东风汽车有限公司",
+   "kind": "合资",
+   "focus": "东风与日产合资，总部位于武汉。其他东风系企业单独核对。",
+   "proof": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202303/t20230320_2172337.html",
+   "site": ""
+  },
+  "采埃孚": {
+   "key": "采埃孚",
+   "name": "采埃孚武汉研发中心",
+   "kind": "外资",
+   "focus": "汽车电子、控制软件、验证。",
+   "proof": "https://www.whkfq.gov.cn/zjkfq/jcfc/202504/t20250411_2565871.html",
+   "site": "https://jobs.zf.com/"
+  },
+  "施耐德": {
+   "key": "施耐德",
+   "name": "施耐德电气在汉业务",
+   "kind": "外资",
+   "focus": "关注能源管理与工业数字化。",
+   "proof": "https://tc.wuhan.gov.cn/tzwh/tzzx/202612/t20261204_2889690.shtml",
+   "site": ""
+  },
+  "安伯格": {
+   "key": "安伯格",
+   "name": "瑞士安伯格在汉业务",
+   "kind": "外资",
+   "focus": "光谷投资企业，关注测量技术及应用软件。",
+   "proof": "https://tc.wuhan.gov.cn/tzwh/tzzx/202612/t20261204_2889690.shtml",
+   "site": ""
+  },
+  "坦萨": {
+   "key": "坦萨",
+   "name": "坦萨土工合成材料（中国）有限公司武汉研发实验室",
+   "kind": "外资",
+   "focus": "材料测试和实验室数据分析。",
+   "proof": "https://tc.wuhan.gov.cn/sy/gzdt/202609/t20260914_2847118.shtml",
+   "site": ""
+  },
+  "纬创软件": {
+   "key": "纬创软件",
+   "name": "纬创软件（武汉）有限公司",
+   "kind": "港澳台资",
+   "focus": "软件研发与测试服务，需确认项目与签约安排。",
+   "proof": "https://sw.wuhan.gov.cn/xwdt/mtbd/202011/t20201117_1503604.shtml",
+   "site": ""
+  },
+  "富士康": {
+   "key": "富士康",
+   "name": "富士康武汉基地",
+   "kind": "港澳台资",
+   "focus": "电子制造、测试及工厂自动化。",
+   "proof": "https://sw.wuhan.gov.cn/xwdt/mtbd/202004/t20200423_1105533.shtml",
+   "site": ""
+  },
+  "冠捷": {
+   "key": "冠捷",
+   "name": "冠捷科技武汉基地",
+   "kind": "港澳台资",
+   "focus": "显示产品、终端开发及测试。",
+   "proof": "https://sw.wuhan.gov.cn/xwdt/mtbd/202004/t20200423_1105533.shtml",
+   "site": ""
+  },
+  "远大医药": {
+   "key": "远大医药",
+   "name": "远大医药（中国）有限公司",
+   "kind": "港澳台资",
+   "focus": "港澳台投资、非独资。集团发布的武汉职位须确认签约主体，产品岗偏医药市场。",
+   "proof": "https://www.maigoo.com/company/6075.html",
+   "site": ""
+  }
+ },
+ "contacts": {
+  "爱瑟福": [
+   "jobs@excelfore.com",
+   "https://excelfore.com/careers",
+   "集团官网招聘联系邮箱，非武汉岗位专用。建议先询问职位是否开放。"
+  ]
+ }
+}
