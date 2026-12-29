@@ -1,0 +1,27 @@
+README.md
+  s_17279444bd35cc::t_98c01a4d2f65df 8-9
+cv/profiles.json
+  s_17279444bd35cc::t_bd1660b06d9e49 1-17
+render.py
+  s_17279444bd35cc::t_bca0564aa63688 38-40,44-48
+resume.js
+  s_17279444bd35cc::t_ea30a1cbf3ffd7 3-4,14-20,77-80,84,86-88,93-95,98-100,107,109-110,116
+template.html
+  s_17279444bd35cc::t_0f62b73805b686 16-17,26,81-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "587c6380492482a2157567c930f886eabbf6d6b1",
+  "prompts": {},
+  "sessions": {
+    "s_17279444bd35cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c2aa-2ad2-77c1-8558-88d17215bad8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuhongwen <Hongwen_Yu.sgmwh@saic-gm.com>"
+    }
+  }
+}
