@@ -1,0 +1,19 @@
+resume.js
+  s_17279444bd35cc::t_f9af54800dbf23 16-18,27-28,30,32-33,38,42-43,59,62,85,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a35b506cd3f4ce62f0ceefb12597bc165d38c609",
+  "prompts": {},
+  "sessions": {
+    "s_17279444bd35cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c2aa-2ad2-77c1-8558-88d17215bad8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuhongwen <Hongwen_Yu.sgmwh@saic-gm.com>"
+    }
+  }
+}
