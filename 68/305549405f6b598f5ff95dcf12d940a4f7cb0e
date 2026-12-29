@@ -1,0 +1,29 @@
+render.py
+  s_17279444bd35cc::t_bca0564aa63688 42-48
+resume.js
+  s_17279444bd35cc::t_9e63b44dd37c71 1-3,43,57-59,82-83,85,97-105,113-114
+  s_17279444bd35cc::t_ea30a1cbf3ffd7 67-80,86-91,107-109
+  s_17279444bd35cc::t_f9af54800dbf23 106
+  s_17279444bd35cc::t_e58ed91ef3ca3f 60-64,66,81,93-95,110-111
+template.html
+  s_17279444bd35cc::t_0f62b73805b686 19,83-88
+  s_17279444bd35cc::t_fa32ceacf88c1f 15-16
+README.md
+  s_17279444bd35cc::t_98c01a4d2f65df 8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "68305549405f6b598f5ff95dcf12d940a4f7cb0e",
+  "prompts": {},
+  "sessions": {
+    "s_17279444bd35cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c2aa-2ad2-77c1-8558-88d17215bad8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuhongwen <Hongwen_Yu.sgmwh@saic-gm.com>"
+    }
+  }
+}
