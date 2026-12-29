@@ -1,0 +1,33 @@
+.github/workflows/site.yml
+  s_17279444bd35cc::t_99edca9bad80b0 1-57
+.gitignore
+  s_17279444bd35cc::t_1b0e6d40ba4b66 1-2
+README.md
+  s_17279444bd35cc::t_39e098c9f14598 1-7
+companies.json
+  s_17279444bd35cc::t_8ecbc3adb638c8 1-251
+data.json
+  s_17279444bd35cc::t_e265bb8a534b33 1-772
+refresh.py
+  s_17279444bd35cc::t_36af4efbcea445 1-105
+render.py
+  s_17279444bd35cc::t_12563590d2e816 1-44
+template.html
+  s_17279444bd35cc::t_66bbb54d0fc9bf 1-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5b8088f1e76fff45f7e73e6563a509c0e039023",
+  "prompts": {},
+  "sessions": {
+    "s_17279444bd35cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c2aa-2ad2-77c1-8558-88d17215bad8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuhongwen <Hongwen_Yu.sgmwh@saic-gm.com>"
+    }
+  }
+}
