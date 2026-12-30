@@ -24,7 +24,7 @@ def direction(t):
 feeds={'法雷奥':'valeo.wd3/valeo_jobs','博格华纳':'borgwarner.wd5/BorgWarner_Careers','安波福':'aptiv.wd5/Aptiv_Careers'}
 def source(j):
  h=urlsplit(j['url']).hostname
- return next((v for s,v in [('liepin.com','猎聘'),('linkedin.com','领英'),('zhipin.com','BOSS 直聘'),('zhaopin.com','智联招聘')] if h.endswith('.'+s)),'企业官网')
+ return next((v for s,v in [('liepin.com','猎聘'),('linkedin.com','领英'),('zhipin.com','BOSS 直聘'),('zhaopin.com','智联招聘'),('51job.com','前程无忧')] if h.endswith('.'+s)),'企业官网')
 def group(j):return j['k'] if source(j)=='企业官网' else source(j)
 def fetch(u,payload=None):
  r=requests.get(u,timeout=(15,48)) if payload is None else requests.post(u,json=payload,timeout=(15,48))

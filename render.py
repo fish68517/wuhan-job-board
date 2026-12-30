@@ -10,7 +10,7 @@ today=dt.datetime.now(zone).date()
 day=str(today)
 def source(j):
  h=urlsplit(j['url']).hostname
- return next((v for s,v in [('liepin.com','猎聘'),('linkedin.com','领英'),('zhipin.com','BOSS 直聘'),('zhaopin.com','智联招聘')] if h.endswith('.'+s)),'企业官网')
+ return next((v for s,v in [('liepin.com','猎聘'),('linkedin.com','领英'),('zhipin.com','BOSS 直聘'),('zhaopin.com','智联招聘'),('51job.com','前程无忧')] if h.endswith('.'+s)),'企业官网')
 def view(state):
  rows=[]
  for r in state['records'].values():
