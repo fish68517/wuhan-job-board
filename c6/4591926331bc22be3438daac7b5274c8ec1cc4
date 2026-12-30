@@ -1,0 +1,25 @@
+data.json
+  s_17279444bd35cc::t_3baf4f8c31e7e2 3,747-766,786,793
+refresh.py
+  s_17279444bd35cc::t_bd1f26d71fd6d1 27
+render.py
+  s_17279444bd35cc::t_67be1c31fbfd37 13
+template.html
+  s_17279444bd35cc::t_cecf347a5a51e3 26,40,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c64591926331bc22be3438daac7b5274c8ec1cc4",
+  "prompts": {},
+  "sessions": {
+    "s_17279444bd35cc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c2aa-2ad2-77c1-8558-88d17215bad8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "yuhongwen <Hongwen_Yu.sgmwh@saic-gm.com>"
+    }
+  }
+}
